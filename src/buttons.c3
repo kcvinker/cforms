@@ -363,6 +363,12 @@ fn void GradDraw.dtor(GradDraw* gd) // @private
 
 	fn char lerpu8(char a, char b, double t) @inline 
 	{
+		//ptf("math: %d, *t: %d, shrink: %f", 
+				//(double)a + ((double)b - (double)a), 
+				//((double)a + ((double)b - (double)a)) * t,
+				//(char)((double)a + ((double)b - (double)a) * t));
+	   //ptf("math: %f", (double)a + ((double)b - (double)a));
+	   //ptf("shrink: %f",  (char)((double)a + ((double)b - (double)a) * t));
     	return (char)((double)a + ((double)b - (double)a) * t);
 	}
 
@@ -396,8 +402,9 @@ fn void GradDraw.dtor(GradDraw* gd) // @private
 			char r = lerpu8(start.red, end.red, t);
 			char g = lerpu8(start.green, end.green, t);
 			char b = lerpu8(start.blue, end.blue, t);
-
+			//ptf("r %d, g %d, b %d, t %f", r, g, b, t);
 			uint color = (uint)r << 16 | (uint)g << 8 | (uint)b; // 0x00RRGGBB
+			//ptf("clr %d", color);
 			uint* row = bits + y * this.width;
 			for (int x = 0; x < this.width; x++) {row[x] = color;}
 		}

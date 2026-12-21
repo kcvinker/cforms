@@ -14,7 +14,7 @@
   // Version using semantic versioning
   "version": "0.1.0",
   // sources compiled for all targets
-  "sources": [ "./**" ],
+  "sources": [ "src/**", "main.c3" ],
   // Targets
   "targets": {
     "cforms": {

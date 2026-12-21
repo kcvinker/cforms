@@ -60,7 +60,7 @@ struct ListView
 	int _itemIndexCounter;
 	int _layoutCount; // To count the number of times HDM_LAYOUT message handled
 	int headerHeight;
-	Dwordptr _hotHdrIndex;
+	int _hotHdrIndex;
 	Hwnd _hdrHwnd;
 	ListViewItem* selectedItem;
 	bool editLabel;
@@ -411,7 +411,7 @@ struct ListViewColumn
 
         // Set some brushes
         this._hdrBkBrush = api_CreateSolidBrush(this.headerBackColor.ref);
-        this._hdrHotBrush = this.headerBackColor.getHotBrush(0.8);
+        this._hdrHotBrush = this.headerBackColor.getHotBrush(2.0);
 	}
 
 	// Setting ListView's Ex styles
@@ -554,7 +554,7 @@ struct ListViewColumn
 			api_FillRect(nmcd.hdc, &nmcd.rc, this._hdrBkBrush);
 		} else {
             // We will draw with a different color if mouse is over this hdr.
-            if (nmcd.dwItemSpec == this._hotHdrIndex) {
+            if (nmcd.dwItemSpec == (ulong)this._hotHdrIndex) {
 				api_FillRect(nmcd.hdc, &nmcd.rc, this._hdrHotBrush);
 			} else {
 				api_FillRect(nmcd.hdc, &nmcd.rc, this._hdrBkBrush);
@@ -800,7 +800,8 @@ fn Lresult hdrWndProc(Hwnd hw, uint msg, Wparam wp, Lparam lp, Uintptr scID, Dwo
 		case WM_MOUSEMOVE:
 			Point mp = getMousePoints(lp);
 			HDHitTestInfo hti; hti.pt = mp;
-			this._hotHdrIndex = (Dwordptr) api_SendMessage(hw, HDM_HITTEST, 0, (Lparam) &hti);
+			this._hotHdrIndex = (int) api_SendMessage(hw, HDM_HITTEST, 0, (Lparam) &hti);
+			//ptf("this._hotHdrIndex %d", this._hotHdrIndex);
 
 		case WM_MOUSELEAVE: 
 			this._hotHdrIndex = -1;

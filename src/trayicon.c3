@@ -77,15 +77,16 @@ fn TrayIcon* newTrayIcon( String tooltip, String iconpath = "")
     if (iconpath == "") {
         this._hTrayIcon = api_LoadIcon(nullHinst, IDI_SHIELD);
     } else {
-        @pool() {                        
-            this._hTrayIcon = api_LoadImage(nullHinst, 
-                                            String.to_temp_utf16(iconpath)!!, 
-                                            IMAGE_ICON, 0, 0, LIMG_FLAG);
+        // @pool() {                        
+            // this._hTrayIcon = api_LoadImage(nullHinst, 
+            //                                 String.to_temp_utf16(iconpath)!!, 
+            //                                 IMAGE_ICON, 0, 0, LIMG_FLAG);
+			this._hTrayIcon = loadIconResOrFile(iconpath);
             if (!this._hTrayIcon) {
                 this._hTrayIcon = api_LoadIcon(nullHinst, IDI_WINLOGO);
                 ptf("Can't create icon with %s", iconpath);            
             }       
-        };
+        // };
     }
     @pool() {
         Char16[] tipTxt = String.to_temp_utf16(tooltip)!!;
@@ -120,7 +121,7 @@ fn void TrayIcon.showBalloon(&this, String title,
 		this._nid.balloonText[:bMsg.len] = bMsg[:^0];
 
         if (icon == BalloonIcon.CUSTOM && iconpath != "") {
-            this._nid.hIcon  = api_LoadImage(nullHinst, String.to_temp_utf16(iconpath)!!, IMAGE_ICON, 0, 0, LIMG_FLAG);
+            this._nid.hIcon  = loadIconResOrFile(iconpath); //api_LoadImage(nullHinst, String.to_temp_utf16(iconpath)!!, IMAGE_ICON, 0, 0, LIMG_FLAG);
 
             // If any error happened, we will use our base icon.
             if (!this._nid.hIcon) {
@@ -157,7 +158,7 @@ fn void TrayIcon.updateTooltip(&this, String tooltip)
 fn void TrayIcon.updateIcon(&this, String iconpath)
 {
     @pool() {
-        this._hTrayIcon = api_LoadImage(nullHinst, String.to_temp_utf16(iconpath)!!, IMAGE_ICON, 0, 0, LIMG_FLAG);
+        this._hTrayIcon = loadIconResOrFile(iconpath); //api_LoadImage(nullHinst, String.to_temp_utf16(iconpath)!!, IMAGE_ICON, 0, 0, LIMG_FLAG);
         if (!this._hTrayIcon) {
             this._hTrayIcon = api_LoadIcon(nullHinst, IDI_WINLOGO);
             ptf("Can't create icon with %s", iconpath);   

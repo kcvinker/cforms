@@ -251,7 +251,8 @@ struct Form
 		wc.cbClsExtra = 0;
 		wc.cbWndExtra = 0;
 		wc.hInstance = app.hins;
-		wc.hIcon = api_LoadIcon(nullHinst, IDI_APP);
+		wc.hIcon = loadExeIcon();  //api_LoadIcon(nullHinst, IDI_APP);
+		wc.hIconSm = loadExeIcon();
 		wc.hCursor = api_LoadCursor(nullHinst, IDC_ARROW);
 		wc.hbrBackground = (Hbrush)api_CreateSolidBrush(app.defWinColor.ref); //cast(Hbrush) (cast(uintptr) Color_Window + 1)
 		wc.lpszMenuName = (Lpcwstr)0;

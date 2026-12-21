@@ -6,6 +6,7 @@ module cforms;
 struct Image 
 {
     GpImage* gpImage;
+	void* _stream; // keeps embedded image stream alive
     uint width;
     uint height;
 }
@@ -14,11 +15,17 @@ fn Image* newImage(String filePath)
 {
     app.initGdip();
     Image* this = alloc::new(mem, Image);
+	int id = findResourceId(filePath);
+    if (id > 0) {
+        Status st = loadGdipImageFromResource(id, &this.gpImage, &this._stream);
+        if (st == Status.OKAY) return this;
+        ptf("Load image from resource failed: %s", st);
+    }
     @pool() {
         Status st = api_GdipLoadImageFromFile(filePath.to_temp_utf16()!!.ptr, &this.gpImage);
         if (st != Status.OKAY) {
             ptf("Load image failed: %s", st);
-            return null; 
+            return null;
         }
     };
     return this;

@@ -1,6 +1,14 @@
 Created on: 29-Mar-2026 08:49 AM
 Purpose: Cforms changelog
 
+
+Version 1.05.01 (21-Dec-2026)
+    Update code for C3 compiler version 0.8.7
+    Added `cforms.exe` build tool, use this instead of c3c.
+    Native theme manifest and resources always embedded, no manifest file needed from user.
+    Added cforms::setExeIcon() function to set exe icon.
+    For all resources, use absolute/relative paths. Builder too will find them and embed into exe. 
+
 Version 1.04.1 (19-Aug-2026)
     Update code for C3 compiler version 0.8.4
     Button gradient back color drawing improved.

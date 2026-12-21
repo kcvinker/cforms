@@ -1,4 +1,5 @@
-module cforms;
+module main;
+import cforms;
 // import std::io;
 
 //F:\Work Folder\Ripped_Files
@@ -30,17 +31,17 @@ TrayIcon* ti;
 // String exePath;
 fn void makeWindow()
 {
-	frm = newForm("Cforms gui library", width:1050, height:600);	
+	frm = cforms::newForm("Cforms gui library", width:1050, height:600);	
 	frm.enablePrintPoint(); // To print x,y cordinates when we click on form. It's handy in design time.
 	// frm.createHandle();
 	
 
-	
+	 
 	//Add a tray icon for our program
-	ti = newTrayIcon("cforms sample tray icon!", "cforms.ico");
-	ti.onLeftMouseDown = fn(c, e) => print("left mouse down on tray");
+	ti = cforms::newTrayIcon("cforms sample tray icon!", "cforms.ico");
+	ti.onLeftMouseDown = fn(c, e) => cforms::print("left mouse down on tray");
 	ti.addContextMenu(false, TrayMenuTrigger.ANY_CLICK, "Button", "|", "CheckBox", "Label");
-	ti.contextMenu.menus(0).onClick = fn(c,e) => print("Button menu selected from tray");
+	ti.contextMenu.menus(0).onClick = fn(c,e) => cforms::print("Button menu selected from tray");
 
 	// Let's add a timer. 400 is the ticking interval in ms.
 	// onTimerTick is the tick event handler
@@ -54,70 +55,79 @@ fn void makeWindow()
 	mb.menus(0).menus("Windows11").onClick = &onMenuClick;
 
 	// // Now add some buttons. This one will look like a normal .net button.
-	b1 = newButton(frm, "Normal Btn", 10, 10);
+	b1 = cforms::newButton(frm, "Normal Btn", 10, 10);
 	b1.onClick = &btnClick;	
 
 
 	// This is a flat colored button. 
-	b2 = newButton(frm, "Flat Color", b1.right() + 10, 10);
+	b2 = cforms::newButton(frm, "Flat Color", b1.right() + 10, 10);
 	// b2.onMouseClick = &btnClick2;
-	b2.setBackColor(0xadc178);
+	b2.setBackColor(0xFFC349);
 	b2.onClick = &onB2Click;
 
 	// This is a gradient button.
-	b3 = newButton(frm, "Gradient", b2.right() + 10, 10);
-	b3.setGradientColor(0xeeef20, 0x70e000); 
+	b3 = cforms::newButton(frm, "Gradient", b2.right() + 10, 10);
+	//b3.setGradientColor(0xeeef20, 0x70e000, true); 
+	b3.setGradientColor(0xeeef20, 0x70e000, true); 
 
+ 
 	// Finally we are creating a Calendar.
-	cal = newCalendar(frm, 750, 50);
+	cal = cforms::newCalendar(frm, 750, 50);
 
 	//Now, add a combo box and items.
-	cmb = newComboBox(frm, b3.right() + 10, 10, enableInput: true);
-	// cmb = newComboBox(frm, 10, 10);
+	cmb = cforms::newComboBox(frm, b3.right() + 10, 10, enableInput: true);
+	// cmb = cforms::newComboBox(frm, 10, 10);
 	cmb.addItems("Windows", "Linux", "MacOS", "ReactOS");
-	cmb.addItem(toStr(789)); 
-	cmb.onMouseEnter = fn(c, e) => print("Mouse entered on Combo");
-	cmb.onMouseLeave = fn(c, e) => print("Mouse leaved from Combo");
-	cmb.onMouseHover = fn(c, e) => print("Mouse hovered in Combo");
+	cmb.addItem(cforms::toStr(789)); 
+	cmb.onMouseEnter = fn(c, e) => cforms::print("Mouse entered on Combo");
+	cmb.onMouseLeave = fn(c, e) => cforms::print("Mouse leaved from Combo");
+	cmb.onMouseHover = fn(c, e) => cforms::print("Mouse hovered in Combo");
 	// Date time picker.
-	dtp = newDateTimePicker(frm, cmb.right() + 10, 10);
+	dtp = cforms::newDateTimePicker(frm, cmb.right() + 10, 10);
+
 
 	// Now a group box and set the forecolor.
-	gb = newGroupBox(frm,"Compiler Options", 10, b1.bottom() + 10, height:150);
-	gb.setForeColor(0x007f5f);	
-	gb.onMouseEnter = fn(c, e) => print("Mouse entered on GroupBox");
-	gb.onMouseLeave = fn(c, e) => print("Mouse leaved from GroupBox");
-	gb.onMouseHover = fn(c, e) => print("Mouse hovered in GroupBox");
+	gb = cforms::newGroupBox(frm,"Compiler Options", 10, 50, height:150);
+	// gb.setLineColor(0x000000);
+	// gb.setBackColor(0xE639AA);
+	// gb.inheritStyle = true;
+	// gb.setForeColor(0xE63946);
+	
+	// gb.setForeColor(0x007f5f);	
+	// gb.onMouseEnter = fn(c, e) => cforms::print("Mouse entered on GroupBox");
+	// gb.onMouseLeave = fn(c, e) => cforms::print("Mouse leaved from GroupBox");
+	// gb.onMouseHover = fn(c, e) => cforms::print("Mouse hovered in GroupBox");
 
 	// Two check boxes inside the group box.
-	cb = newCheckBox(gb, "Threads On", 10, 30);
-	CheckBox* cb2 = newCheckBox(gb, "Hints Off", 10, 64);	
+	cb = cforms::newCheckBox(gb, "Threads On", 10, 30);
+	CheckBox* cb2 = cforms::newCheckBox(gb, "Hints Off", 10, 64);	
 
-	GroupBox* gb2 = newGroupBox(frm,"Output Options", 10, gb.bottom() + 10, height:140);
+
+	GroupBox* gb2 = cforms::newGroupBox(frm,"Output Options", 10, gb.bottom() + 10, height:140);
 	gb2.setFont("Verdana", 12, FontWeight.BOLD);
 	// gb2.enablePrintPoint();
-	CheckBox* cb3 = newCheckBox(gb, "Benchmark", 10, 100);
+	CheckBox* cb3 = cforms::newCheckBox(gb, "Benchmark", 10, 100);
 
 	// Radio buttons inside the group box.
-	rb1 = newRadioButton(gb2, "Console App", 10, 30);
-	rb2 = newRadioButton(gb2, "Gui App", 10, 65);
-	// RadioButton* rb3 = newRadioButton(gb2, "Gui App", 10, 95);
+	rb1 = cforms::newRadioButton(gb2, "Console App", 10, 30);
+	rb2 = cforms::newRadioButton(gb2, "Gui App", 10, 65);
+	// RadioButton* rb3 = cforms::newRadioButton(gb2, "Gui App", 10, 95);
 
-	np1 = newNumberPicker(frm, 882, 317);
-	np1.onMouseEnter = fn(c, e) => print("Mouse entered on Numpick");
-	np1.onMouseLeave = fn(c, e) => print("Mouse leaved from Numpick");
+	np1 = cforms::newNumberPicker(frm, 882, 317);
+	np1.onMouseEnter = fn(c, e) => cforms::print("Mouse entered on Numpick");
+	np1.onMouseLeave = fn(c, e) => cforms::print("Mouse leaved from Numpick");
 	np1.setBackColor(0xddAA45);	
 
-	Label* lb2 = newLabel(gb2, "Optimize", 10, 100);
-	np2 = newNumberPicker(gb2, 100, 100, btnLeft:true);
+	Label* lb2 = cforms::newLabel(gb2, "Optimize", 10, 100);
+	np2 = cforms::newNumberPicker(gb2, 100, 100, btnLeft:true);
 	np2.setBackColor(0xcdb4db);	
 
 	// Let's create a List box and add some items.
-	lbx = newListBox(frm, gb.right() + 10, b1.bottom() + 10);
+	lbx = cforms::newListBox(frm, gb.right() + 10, b1.bottom() + 10);
 	lbx.addItems("Windows", "MacOS", "Linux", "ReactOS");
 
 	// This is how we create a ListView.
-	lv = newListView(frm, lbx.right() + 10, b3.bottom() + 10, width:330, height:150);
+	lv = cforms::newListView(frm, lbx.right() + 10, b3.bottom() + 10, width:330, height:150);
 	
 	// Add three columns.
 	lv.addColumns("Windows", "Linux", "MacOS");
@@ -135,22 +145,22 @@ fn void makeWindow()
 	lv.contextMenu.menus(2).onClick = fn(c,e) => ti.destroy();
 
 	// Now, we are adding a PictureBox with lerno's image created by Gemini.
-	pbx = newPictureBox(frm, 245, 226, 400, 225, "c3cl.png", PictureSizeMode.STRETCH);
-	// pbx.onMouseEnter = fn(c, e) => print("Mouse entered on pbox");
-	// pbx.onMouseLeave = fn(c, e) => print("Mouse leaved from pbox");
+	pbx = cforms::newPictureBox(frm, 245, 226, 400, 225, "c3cl.png", PictureSizeMode.STRETCH);
+	// pbx.onMouseEnter = fn(c, e) => cforms::print("Mouse entered on pbox");
+	// pbx.onMouseLeave = fn(c, e) => cforms::print("Mouse leaved from pbox");
 
 	//Now a ProgressBar with showing percentage 
-	pb = newProgressBar(frm, 15, 465);
+	pb = cforms::newProgressBar(frm, 15, 465);
 	pb.showPercentage = true;
 
 	// Let's create TextBox now.
-	tb = newTextBox(frm, "Enter some text", 700, 10);
+	tb = cforms::newTextBox(frm, "Enter some text", 700, 10);
 
 	// AWe are creating a TrackBar.
-	tk = newTrackBar(frm, 14, 380, evtFn: &onTrackChange );	
+	tk = cforms::newTrackBar(frm, 14, 380, evtFn: &onTrackChange );	
 
 	// This is our TreeView with 3 main nodes.
-	tv = newTreeView(frm, 660, 270, height:200);
+	tv = cforms::newTreeView(frm, 660, 270, height:200);
 	tv.addNodeWithChilds("Windows", "Vista", "Win7", "Win8", "Win10", "Win11");	
     tv.addNodeWithChilds("MacOS", "Mountain Lion", "Mavericks", "Catalina", "Big Sur", "Monterey");
     tv.addNodeWithChilds("Linux", "RedHat", "Mint", "Ubuntu", "Debian", "Kali");
@@ -163,6 +173,7 @@ fn void makeWindow()
 
 fn int main(String[] args) 
 {
+	cforms::setExeIcon("cforms.ico");
 	mem::@report_heap_allocs_in_scope () {		
 		makeWindow(); 
 		return 0;
@@ -177,37 +188,38 @@ fn void frmOnMouseDown(any f, MouseEventArgs* e) {
 }
 
 fn void frmMouseDown(any c, MouseEventArgs* e) {
-	cptf("Mouse hovered %d, %d \n", e.x, e.y);
+	cforms::cptf("Mouse hovered %d, %d \n", e.x, e.y);
 }
 
 fn void onB2Click(any s, EventArgs* e){
-	print("Button pressed");
+	cforms::ptf("Button pressed gb style %s", gb.style);
+	gb.setText("Just change");
 	// tm.start();
 	// ti.showBalloon("My Balloon", "this message has sound", 3500);
 }
 
 fn void onTimerTick(any f, EventArgs* e) {
-	print("Timer ticked...");
+	cforms::print("Timer ticked...");
 }
 
 fn void btnClick(any c, EventArgs* e) {	
 	String inf = "D:\\Work\\Shashikumar\\2023\\Jack Ryan";
 	String tf = "Text Files|*.txt|Doc Files|*.docx";
 
-	@newFileOpenDialog("Testing fod", inf; FileOpenDialog* fod) {
+	cforms::@newFileOpenDialog("Testing fod", inf; FileOpenDialog* fod) {
 		fod.setFilters(tf);
 		fod.showDialog(frm.handle);
-		ptf("Sel Path : %s", fod.selectedPath);
+		cforms::ptf("Sel Path : %s", fod.selectedPath);
 	};
 }
 
 fn void onMenuClick(any sender, EventArgs* e) {
 	MenuItem* mi = (MenuItem*)sender;
-	ptf("menu text (191) %s", mi.text);
+	cforms::ptf("menu text (191) %s", mi.text);
 }
 
 fn void onTrackChange(any m, EventArgs* e) {
-	// pb.setValue(tk.value);
+	pb.setValue(tk.value);
 }
 
 
