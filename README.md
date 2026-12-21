@@ -7,6 +7,33 @@ Button, Calendar, CheckBox, ComboBox, DateTimePicker, GroupBox, Label, ListBox, 
 ## License
 This project is licensed under the MIT License.
 
+## How to use
+1. Download or clone repo.
+2. Find **make_cforms.bat** and run it. It will generate the **cforms.exe** build tool for your projects.
+3. You can run/build your code with **cforms.exe**.
+
+### Build Tool Options
+- `cforms app.c3 -run` - debug build and run, console visible for print output
+- `cforms app.c3 -build` - release build, no console window
+- `cforms app.c3 -build "-of=MyApp.exe"` - custom output name (Note: quotes around -of= needed in PowerShell; in cmd unquoted also works.)
+- `cforms app.c3 -run -df="--validation=strict"` - pass extra flags to c3c
+
+### Resource embedding
+    - Icons and images used in code are embedded into the exe automatically. Write the file path as usual, e.g. `newPictureBox(..., "gbil.jpg")`, `newTrayIcon(..., "winforms-icon.ico")`, and make sure the files appropriate paths. No `.rc` or `.res` files to write or edit.
+    - `cforms::setExeIcon("cforms.ico");` sets both the exe icon in Explorer and the taskbar / Alt+Tab icon.
+    - A manifest is embedded automatically, so apps get the native Windows theme with no extra files.
+    - Single exe output, no resource files needed at runtime.
+    
+### Copy mode and shared mode
+    - **Copy mode:** `src/` folder next to your `app.c3`. Builder detects it and uses that copy.
+    - **Shared mode:** no `src/` folder in the project. Builder uses the library next to `cforms.exe`. Requires the `cforms.exe` folder in PATH, which `make_cforms.bat` can add for you.
+    - Mode is detected automatically from the folder layout. No flag or setting needed.
+    - Generated files (`app.rc`, `app.manifest`, `resource_ids.c3` in shared mode) are maintained by the builder. Do not edit them.
+    
+### Notes
+    - `cforms.exe` is not shipped in the repo. Run `make_cforms.bat` once after downloading to build it.
+    - If a resource file is missing next to your source file, the build stops with the full path of the missing file.
+
 # Screenshots
 
 ![image](cfsc.jpg)
