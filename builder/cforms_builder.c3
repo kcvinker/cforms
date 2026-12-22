@@ -254,10 +254,29 @@ fn int main(String[] args)
         else if (scmp(&a[0], (char*)".exe") == 0 && outName[0]) { scat(&outName[0], (char*)".exe"); }
         else { libc::printf("Unknown option: %s\n", &a[0]); }
     }
-    if (!fileExists(&srcPath[0])) {
-        libc::printf("Source file not found: %s\n", &srcPath[0]);
+    // Allow extensionless source: cforms main -build
+    if (!endsWithI(&srcPath[0], ".c3")) {
+        char[1024] dotted;
+        scpy(&dotted[0], &srcPath[0]);
+        scat(&dotted[0], (char*)".c3");
+        bool exactExists = fileExists(&srcPath[0]);
+        bool dottedExists = fileExists(&dotted[0]);
+        if (exactExists && dottedExists) {
+            libc::printf("ERROR: ambiguous source: both %s and %s exist\n", &srcPath[0], &dotted[0]);
+            libc::printf("       Give the full file name to choose one.\n");
+            return 1;
+        }
+        if (!exactExists && dottedExists) {
+            scpy(&srcPath[0], &dotted[0]);
+        } else if (!exactExists && !dottedExists) {
+            libc::printf("ERROR: source file not found: %s (also tried %s)\n", &srcPath[0], &dotted[0]);
+            return 1;
+        }
+    } else if (!fileExists(&srcPath[0])) {
+        libc::printf("ERROR: source file not found: %s\n", &srcPath[0]);
         return 1;
     }
+    libc::printf("Source: %s\n", &srcPath[0]);
     splitPath(&srcPath[0], &srcDir[0], &srcBase[0]);
 
     // copy vs shared mode
