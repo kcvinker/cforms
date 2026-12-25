@@ -203,13 +203,18 @@ fn void onTimerTick(any f, EventArgs* e) {
 }
 
 fn void btnClick(any c, EventArgs* e) {	
-	String inf = "D:\\Work\\Shashikumar\\2023\\Jack Ryan";
+	String inf = "C:\\Windows\\Fonts" ;
 	String tf = "Text Files|*.txt|Doc Files|*.docx";
 
-	cforms::@newFileOpenDialog("Testing fod", inf; FileOpenDialog* fod) {
-		fod.setFilters(tf);
-		fod.showDialog(frm.handle);
-		cforms::ptf("Sel Path : %s", fod.selectedPath);
+	// cforms::@newFileOpenDialog("Testing fod", inf; FileOpenDialog* fod) {
+	// 	fod.setFilters(tf);
+	// 	fod.showDialog(frm.handle);
+	// 	cforms::ptf("Sel Path : %s", fod.selectedPath);
+	// };
+	String inf2 = "C:\\Windows\\System32";
+	cforms::@newFolderBrowserDialog("Testing fbd", inf2; FolderBrowserDialog* fbd) {
+		fbd.showDialog(frm.handle);
+		cforms::ptf("Sel Path : %s", fbd.selectedPath);
 	};
 }
 

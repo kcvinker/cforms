@@ -42,9 +42,13 @@ Folder paths. (1) FileOpenDialog: Constructor: newFileOpenDialog() Properties:
 */
 module cforms;
 import std::collections::list;
+import std::io::file;
+
 
 alias FileList = List{String};
 Hwnd nullHwnd = (Hwnd)null;
+const BFFM_INITIALIZED = 1;
+const BFFM_SETSELECTIONW = WM_USER + 103; // 0x0467
 
 // Base class for all dialogs
 struct DialogBase 
@@ -214,6 +218,15 @@ fn bool FolderBrowserDialog.showDialog(&this, Hwnd hwnd = nullHwnd) => @pool()
     bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
     if (this.newFolderButton) bi.ulFlags |= BIF_NONEWFOLDERBUTTON;
     if (this.showFiles) bi.ulFlags |= BIF_BROWSEINCLUDEFILES;
+	if (this.initFolder.len > 0 && file::exists(this.initFolder)) {
+		Char16 *initFolBuff = String.to_temp_utf16(this.initFolder) !!;
+		bi.lpfn = &browseCallback;
+		bi.lParam = (Lparam)initFolBuff;
+	} else {
+		bi.lpfn = null;
+		bi.lParam = 0;
+	}
+
     ItemIdList* pidl = api_SHBrowseForFolder(&bi);
     if (pidl) {
         if (api_SHGetPathFromIDList(pidl, &buffer[0])) {
@@ -330,4 +343,13 @@ fn void FolderBrowserDialog.destroy(&this)
         alloc::free(mem, this.selectedPath.ptr);
     }
     alloc::free(mem, this);
+}
+
+fn int browseCallback(Hwnd hwnd, uint msg, Lparam lParam, Lparam lpData)
+{
+    if (msg == BFFM_INITIALIZED && lpData != 0) {
+        WString initDir = (WString)(lpData);
+        api_SendMessage(hwnd, BFFM_SETSELECTIONW, 1, (Lparam)(initDir));
+    }
+    return 0;
 }

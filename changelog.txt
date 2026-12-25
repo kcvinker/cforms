@@ -1,28 +1,31 @@
 Created on: 29-Mar-2026 08:49 AM
 Purpose: Cforms changelog
 
-Version 1.05.02 (22-Dec-2026)
+Version 1.05.003 (22-Dec-2026)
+    Added initialFolder for FolderBrowserDialog
+
+Version 1.05.002 (22-Dec-2026)
 	Fixed minor bug in builder/cforms_builder.c3
 
 
-Version 1.05.01 (21-Dec-2026)
+Version 1.05.001 (21-Dec-2026)
     Update code for C3 compiler version 0.8.7
     Added `cforms.exe` build tool, use this instead of c3c.
     Native theme manifest and resources always embedded, no manifest file needed from user.
     Added cforms::setExeIcon() function to set exe icon.
     For all resources, use absolute/relative paths. Builder too will find them and embed into exe. 
 
-Version 1.04.1 (19-Aug-2026)
+Version 1.04.001 (19-Aug-2026)
     Update code for C3 compiler version 0.8.4
     Button gradient back color drawing improved.
     GroupBox drawing improved.
     lineColor & inheritStyle properties added to GroupBox
 
-Version 1.03.1 (27-Jun-2026)
+Version 1.03.001 (27-Jun-2026)
     Fixed bug when handling the WM_NCCREATE message in Form & PictureBox.
     Improved custom draw code for Button, CheckBox and RadioButton.
 
-Version 1.03.0 (15-May-2026)
+Version 1.03.000 (15-May-2026)
     Lazy control handle creation has been implemented:
         Previously, users needed to call the createHandle function for Forms and controls. We have removed this redundancy, which solved many design issues and brought more convenience. We can now reduce the number of parameters for constructors. We can now use struct members like properties.
 
